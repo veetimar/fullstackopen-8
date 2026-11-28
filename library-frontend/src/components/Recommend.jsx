@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useQuery } from '@apollo/client/react'
 import { ALL_BOOKS, ME } from '../queries'
 
