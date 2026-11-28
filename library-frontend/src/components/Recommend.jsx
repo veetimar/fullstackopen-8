@@ -2,7 +2,9 @@ import { useQuery } from '@apollo/client/react'
 import { ALL_BOOKS, ME } from '../queries'
 
 const Recommend = (props) => {
-  const meResult = useQuery(ME)
+  const meResult = useQuery(ME, {
+    skip: !props.show,
+  })
   const bookResult = useQuery(ALL_BOOKS)
 
   if (!props.show) {

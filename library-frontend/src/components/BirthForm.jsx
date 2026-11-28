@@ -8,7 +8,7 @@ const BirthForm = ({ authors }) => {
 
   const submit = (e) => {
     e.preventDefault()
-    const name = e.target.selected.value
+    const name = e.target.name.value
 
     updateBirthYear({ variables: { name: name, born: +born } })
 
@@ -20,14 +20,18 @@ const BirthForm = ({ authors }) => {
       <h3>Set birthyear</h3>
       <form onSubmit={submit}>
         <div>
-          name
-          <select name="selected">
-            {authors.map(a => <option key={a.id} value={a.name}>{a.name}</option>)}
-          </select>
+          <label>
+            name
+            <select name="name">
+              {authors.map(a => <option key={a.id} value={a.name}>{a.name}</option>)}
+            </select>
+          </label>
         </div>
         <div>
-          born
-          <input value={born} onChange={(e) => setBorn(e.target.value)}  />
+          <label>
+            born
+            <input value={born} onChange={(e) => setBorn(e.target.value)}  />
+          </label>
         </div>
         <button>update author</button>
       </form>
