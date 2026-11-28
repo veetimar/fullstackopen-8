@@ -5,16 +5,20 @@ import { ALL_BOOKS } from '../queries'
 const Books = (props) => {
   const [genre, setGenre] = useState('')
   const result = useQuery(ALL_BOOKS)
+  const showResult = useQuery(ALL_BOOKS, {
+    variables: { genre }
+  })
 
   if (!props.show) {
     return null
   }
 
-  if (result.loading) {
+  if (result.loading || showResult.loading) {
     return <div>loading...</div>
   }
 
   const books = result.data.allBooks
+  const booksToShow = showResult.data.allBooks
 
   const genres = []
   for (let book of books) {
@@ -25,7 +29,6 @@ const Books = (props) => {
     }
   }
 
-  const booksToShow = !genre ? books : books.filter(b => b.genres.includes(genre))
 
   const style={'borderBottom': 'double'}
 
